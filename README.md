@@ -4,6 +4,8 @@ CALCULATEUR DE CRIBLES
 
 le calculateur de cribles est un logiciel utilisable sur terminal permettant de composer des séries de notes à partir de formules de théorie des ensembles comme le faisait Xénakis
 
+![Exemple de crible calculé par XEN](docs/exemple.png)
+
 la fonction de XEN 
 ------------------
 
