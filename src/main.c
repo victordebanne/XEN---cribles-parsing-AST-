@@ -4,6 +4,7 @@
 #include "array.h"
 #include "logic.h"
 #include "arbre.h"
+#include "music.h"
 
 #define MAX 1024
 /* 
@@ -27,10 +28,10 @@ void tutoriel(){
     printf(
         "\n\n\n\n\n\n\n\n========== TUTORIEL ==========\n"
         "XEN\n"
-        "Version 1.2\n\n"
+        "Version 1.4 alpha\n\n"
 
         "Ce logiciel en ligne de commande permet de generer des suites\n"
-        "a l'aide d'operateurs d'algebre des ensembles inpire par Xenakis\n"
+        "a l'aide d'operateurs d'algebre des ensembles inpires par Xenakis\n"
 
         "Les suites sont definies a l'aide de la fonction :\n"
         "    c(a,b)\n\n"
@@ -53,7 +54,31 @@ void tutoriel(){
 
         "Les espaces sont autorises dans les expressions.\n"
         "Les erreurs de syntaxe sont detectees et n'entrainent\n"
-        "pas le crash du programme.\n\n"
+        "normalement pas le crash du programme.\n\n"
+
+        "--------------------------------\n"
+        "UTILITAIRES\n"
+        "--------------------------------\n\n"
+
+        "- m(x) permet de traduire une suite arithmétiques en notes\n"
+        "- s(x, k) permet d'effectuer une transposition de k\n\n" 
+
+        "Il faut notter que c(a, b) avec b >= a retournera une liste vide.\n"
+        "Il n'existe pas de valeurs generees superieurs a 130.\n"
+        "Les valeurs negatives dans s() sont detectees comme une erreur.\n"
+        "Les octaves >= 20 ne sont pas affichees correctement"
+        "Ces fonctionnalites sont arbitraires et peuvent etre modifiees si besoin.\n\n"
+
+        "--------------------------------\n"
+        "EXEMPLES SIMPLES \n"
+        "--------------------------------\n\n"
+
+        "a copier-coller : \n\n"
+        "quartes successives : \nc(5, 0)\n"
+        "quintes successives : \nc(7, 2)\n"
+        "addition de deux cribles : \na(c(5, 0), c(7, 0))\n"
+        "intersection de deux cribles : \ni(c(5, 0), c(7, 0))\n"
+        "affichage en notes : \nm(i(c(5, 0), c(7, 0)))\n\n"
 
         "--------------------------------\n"
         "EXEMPLE AVANCE \n"
@@ -61,7 +86,6 @@ void tutoriel(){
 
         "Expression du crible de Nommos Alpha :\n\n"
         "a(i(n(a(a(a(c(13,3),c(13,5)),c(13,7)),c(13,9))),c(11,2)),a(i(n(a(c(11,4),c(11,8))),c(13,9)),a(c(13,0),a(c(13,1),c(13,6)))))\n\n"
-       
 
         "--------------------------------\n"
         "BIBLIOGRAPHIE\n"
@@ -79,7 +103,6 @@ void tutoriel(){
     );
 }
 
-
 char *get_input(){
     char expr[MAX];
     fgets(expr, MAX, stdin);
@@ -94,10 +117,12 @@ void compute_input(char *input){
 
     int err = create_tree2(&root, input, 0);
     if(err == 0){
-        compute(&root);
-        sort(&root.l);
         printf("\n   votre crible : \n   -------------- \n\n");
-        display_list(&root.l);
+        compute(&root);
+        //display_list(&root.l);
+        //list_char notes = int_to_notes(&root.l);
+        //print_notes(&notes);
+        //free_list_char(&notes);
         printf("\n");
     }
     else{
@@ -120,7 +145,6 @@ char *treat_get_input(char *input){
  
     return a;
 }
-
 
 int main(){
 

@@ -14,6 +14,7 @@ typedef struct Node{
     int is_init;
     struct Node *nodes;
     int computed;
+    int param;
 }Node;
 
 list resolve(char *string);

@@ -11,6 +11,8 @@ list add(list *a, list *b);
 
 list inter(list *a, list *b);
 
+list shift(list *l, int k);
+
 /*
 int main(){
 

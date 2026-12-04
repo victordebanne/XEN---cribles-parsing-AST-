@@ -1,18 +1,50 @@
-CALCULATEUR DE CRIBLES
-======================
-
+# XEN (Calculateur de cribles de Xénakis)
 
 le calculateur de cribles est un logiciel utilisable sur terminal permettant de composer des séries de notes à partir de formules de théorie des ensembles comme le faisait Xénakis
 
-![Exemple de crible calculé par XEN](docs/exemple.png)
+```bash
+====================
+Calculateur de Cribles
+====================
 
-la fonction de XEN 
-------------------
+entrer une expression, q pour quitter, t pour le tutoriel
+---------------------------------------------------------
+votre entree  : m(a(i(n(a(a(a(c(13,3),c(13,5)),c(13,7)),c(13,9))),c(11,2)),a(i(n(a(c(11,4),c(11,8))),c(13,9)),a(c(13,0),a(c(13,1),c(13,6))))))
+
+   votre crible : 
+   -------------- 
+
+[Do0, Do#0, Re0, Fa#0, La0, Do#1, Re1, Sol1, La#1, Do2, Re2, Re#2, Sol#2, Si2, Re#3, Mi3, La3, Mi4, Fa4, La#4, Do#5, Fa5, Fa#5, Si5, Fa#6, Sol6, Do7, Re#7, Fa#7, Sol7, Sol#7, Do#8, Mi8, Fa8, Sol#8, La8, Re9, Mi9, Fa9, La9, La#9, Re#10, Fa#10, La#10]
+
+programme execute avec succes
+
+entrer une expression, q pour quitter, t pour le tutoriel
+---------------------------------------------------------
+votre entree  : 
+```
+
+## Installation
+
+**nécessite gcc**
+
+```bash
+git clone https://github.com/victordebanne/XEN
+cd XEN
+make
+```
+
+## Fonctionnement et Utilisation
+
+### la fonction de XEN 
+
+La fonction principale de Xen repose sur le modulo et la congruence. 
+Les détails sont expliqués dans les articles mis en lien dans la bibliographie à la fin de ce README. 
+
 
 3(1) = 1, 4, 7, 10... -> c(3,1)
 
-la syntaxe de XEN :
--------------------
+### la syntaxe de XEN :
+
 
 - x union y -> a(x,y)
 
@@ -29,8 +61,7 @@ a(i( n(a(  a(a(c(13, 3), c(13,5)) ,c(13,7)), c(13, 9))), c(11,2)),a(i(n(a(c(11, 
 
 les espaces sont tolérés
 
-Bibliographie 
--------------
+## Bibliographie 
 
 https://www.iannis-xenakis.org/theorie-des-cribles/ 
 
@@ -38,8 +69,7 @@ http://recherche.ircam.fr/equipes/repmus/moreno/AndreattaENSTBretagne2005.pdf
 
 
 
-ChangeLog
----------
+## ChangeLog
 
 XEN 1.2 :
 

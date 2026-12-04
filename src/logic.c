@@ -129,6 +129,13 @@ list inter(list *a, list *b){
     return out;
 }
 
+list shift(list *l, int k){
+    list out = create_list(l->size);
+    for(int i = 0; i < l->size; i++){
+        out.values[i] = l->values[i] + k;
+    }
+    return out;
+}
 /*
 int main(){
 

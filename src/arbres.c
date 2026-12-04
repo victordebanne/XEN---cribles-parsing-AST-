@@ -4,6 +4,7 @@
 #include "expression.h"
 #include "logic.h"
 #include "arbre.h"
+#include "music.h"
 
 #define TREE_ERROR -1
 #define VALID_TREE 0
@@ -62,6 +63,7 @@ void init_node(Node *n, int role){
     n->is_init = 1;
     n->role = role;
     n->computed = 0;
+    n->param = 0;
 
     //root
     if(role == 0){
@@ -102,6 +104,22 @@ void init_node(Node *n, int role){
         n->l.size = 0;
         n->l.values = NULL;
     }
+
+    //music
+    if(role == 5){
+        n->nb_nodes = 1;
+        n->nodes = malloc(n->nb_nodes * sizeof(Node));
+        n->l.size = 0;
+        n->l.values = NULL;
+    }
+
+    //shift
+    if(role == 6){
+        n->nb_nodes = 1;
+        n->nodes = malloc(n->nb_nodes * sizeof(Node));
+        n->l.size = 0;
+        n->l.values = NULL;
+    }
         
     //les enfants sont initialisés vides
     for(int i = 0; i < n->nb_nodes; i++){
@@ -110,6 +128,7 @@ void init_node(Node *n, int role){
         n->nodes[i].nodes = NULL;
         n->nodes[i].l.values = NULL;
         n->nodes[i].l.size = 0;
+        n->nodes[i].param = 0;
     }
 }
 
@@ -198,6 +217,50 @@ int create_tree2(Node *n, char *string, int i){
             return TREE_ERROR;
         }
     }
+
+    else if(string[0] == 'm'){
+        if(n->role != 0){
+            //la balise musique ne peut se trouver qu'en premier
+            printf("la balise m ne se trouve qu'en première position\n");
+            return TREE_ERROR;
+        }
+        Node *new_node = &n->nodes[i];
+        init_node(new_node, 5);
+        char *expr = extract(string);
+        if(expr == NULL){
+            return TREE_ERROR;
+        }
+        int err = create_tree2(new_node, expr, 0);
+        if(err == TREE_ERROR){
+            printf("error\n");
+            return TREE_ERROR;
+        }
+    }
+
+    else if(string[0] == 's'){
+        Node *new_node = &n->nodes[i];
+        init_node(new_node, 6);
+        char *expr = extract(string);
+        if(expr == NULL){
+            return TREE_ERROR;
+        }
+        char **extra = extract_coma(expr);
+        if(extra == NULL){
+            free(expr);
+            printf("error\n");
+            return TREE_ERROR;
+        }
+        new_node->param = char_to_int(extra[1]);
+        if(new_node->param == -1){
+            return TREE_ERROR;
+        }
+        int err = create_tree2(new_node, extra[0], 0);
+        if(err == TREE_ERROR){
+            printf("error\n");
+            return TREE_ERROR;
+        }
+    }
+
     else{
         printf("erreur de balisage %s\n", string);
         return TREE_ERROR;
@@ -240,6 +303,21 @@ void compute(Node *n){
         n->computed = 1;
     }
 
+    if(n->role == 5){
+        //ce role ne fait rien mais passe à la racine l'information d'affichage
+        n->l.size = n->nodes[0].l.size;
+        n->l.values = malloc(n->l.size * sizeof(int));
+        for(int j = 0; j < n->l.size; j++){
+            n->l.values[j] = n->nodes[0].l.values[j];
+        } 
+        n->computed = 1;
+    }
+
+    if(n->role == 6){
+        n->l = shift(&n->nodes[0].l, n->param);
+        n->computed = 1;
+    }
+
     if(n->role == 0){
         //deepcopy du noeud supérieur
         n->l.size = n->nodes[0].l.size;
@@ -248,6 +326,14 @@ void compute(Node *n){
             n->l.values[j] = n->nodes[0].l.values[j];
         } 
         n->computed = 1;
+        if(n->nodes[0].role != 5){
+            display_list(&n->l);
+        }
+        else{
+            list_char notes = int_to_notes(&n->l);
+            print_notes(&notes);
+            free_list_char(&notes);
+        }
     }
 }
 

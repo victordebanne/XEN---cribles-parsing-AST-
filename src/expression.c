@@ -103,6 +103,10 @@ char **extract_coma(char *string){
 
 int char_to_int(char *string){
     int len = string_length(string);
+    if(len == 0){
+        printf("Value error : '%s'\n", string);
+            return -1;
+    }
     for (int j = 0; j < len; j++){
         if (string[j] < '0' || string[j] > '9'){
             printf("Value error : '%s'\n", string);
